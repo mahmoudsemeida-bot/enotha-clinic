@@ -1,0 +1,522 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #c2185b;
+  --color-primary-light: #e91e8a;
+  --color-primary-dark: #880e4f;
+  --color-secondary: #f8bbd0;
+  --color-accent: #fce4ec;
+  --color-cream: #fdf6f9;
+  --color-gold: #d4a574;
+  --color-gold-light: #e8c9a8;
+  --color-dark: #1a0d1e;
+  --color-dark-2: #2d1b2e;
+  --color-light: #fff5f7;
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-200: #fecdd3;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+  --color-rose-800: #9f1239;
+  --color-rose-900: #881337;
+}
+
+/* === الأنماط الأساسية === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  direction: rtl;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  color: #333;
+  background: #fff;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === شريط التمرير المخصص === */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fce4ec;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c2185b, #e91e8a);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #880e4f, #c2185b);
+}
+
+/* === تحسين اختيار النص === */
+::selection {
+  background: #c2185b;
+  color: white;
+}
+
+/* === تأثير Glass === */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(26, 13, 30, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* === الأنماط المشتركة === */
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #1a0d1e;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  font-size: 1.125rem;
+  text-align: center;
+  color: #666;
+  margin-bottom: 3.5rem;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+
+.btn-primary {
+  position: relative;
+  padding: 0.875rem 2.25rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: white;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #c2185b 0%, #e91e8a 100%);
+  box-shadow: 0 10px 25px -5px rgba(194, 24, 91, 0.35);
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -5px rgba(194, 24, 91, 0.5);
+}
+
+.btn-outline {
+  padding: 0.875rem 2.25rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  border: 2px solid #c2185b;
+  color: #c2185b;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: white;
+}
+
+.btn-outline:hover {
+  background: #c2185b;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -5px rgba(194, 24, 91, 0.35);
+}
+
+/* === تأثيرات الظهور === */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === تأثير البطاقة === */
+.card-hover {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 30px 60px -15px rgba(194, 24, 91, 0.2);
+}
+
+/* === أنماط المقالات الاحترافية (تصميم مجلة) === */
+.article-content {
+  font-size: 1.125rem;
+  line-height: 1.9;
+  color: #374151;
+}
+
+.article-content h2 {
+  font-size: 1.875rem;
+  font-weight: 800;
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+  color: #1a0d1e;
+  line-height: 1.3;
+  position: relative;
+  padding-right: 1rem;
+  border-right: 4px solid #c2185b;
+}
+
+.article-content h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #880e4f;
+  line-height: 1.4;
+}
+
+.article-content p {
+  margin-bottom: 1.25rem;
+  color: #4b5563;
+}
+
+.article-content p:first-letter {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #c2185b;
+  float: right;
+  margin-left: 0.5rem;
+  line-height: 1;
+}
+
+.article-content ul, .article-content ol {
+  margin-bottom: 1.25rem;
+  padding-right: 1.75rem;
+}
+
+.article-content li {
+  margin-bottom: 0.75rem;
+  color: #4b5563;
+  position: relative;
+}
+
+.article-content ul li::marker {
+  color: #c2185b;
+}
+
+.article-content strong {
+  color: #1a0d1e;
+  font-weight: 700;
+}
+
+.article-content blockquote {
+  border-right: 4px solid #c2185b;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, #fce4ec 0%, #fff5f7 100%);
+  border-radius: 1rem;
+  margin: 2rem 0;
+  font-style: italic;
+  color: #880e4f;
+}
+
+.article-content .highlight-box {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  border-right: 4px solid #e11d48;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  margin: 1.5rem 0;
+}
+
+/* === الأنيميشن === */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-20px) translateX(10px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(194, 24, 91, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(194, 24, 91, 0.6); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+.animate-glow { animation: glow 3s ease-in-out infinite; }
+.animate-rotate-slow { animation: rotate-slow 20s linear infinite; }
+
+/* === الخلفيات المتدرجة === */
+.gradient-bg {
+  background: linear-gradient(135deg, #fce4ec 0%, #fff5f7 50%, #ffe4e6 100%);
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, #c2185b 0%, #e91e8a 50%, #f06292 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #d4a574 0%, #e8c9a8 100%);
+}
+
+.gradient-dark {
+  background: linear-gradient(135deg, #1a0d1e 0%, #2d1b2e 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #c2185b 0%, #e91e8a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #d4a574 0%, #b8860b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === WhatsApp float === */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 64px;
+  height: 64px;
+  background: #25d366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+  z-index: 999;
+  transition: all 0.3s;
+  text-decoration: none;
+  animation: glow-green 2s ease-in-out infinite;
+}
+
+@keyframes glow-green {
+  0%, 100% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); }
+  50% { box-shadow: 0 10px 40px rgba(37, 211, 102, 0.7); }
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* === Divider زخرفي === */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-divider .line {
+  height: 2px;
+  width: 40px;
+  background: linear-gradient(90deg, transparent, #c2185b);
+}
+
+.section-divider .line:last-child {
+  background: linear-gradient(90deg, #c2185b, transparent);
+}
+
+.section-divider .diamond {
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, #c2185b, #e91e8a);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+/* === Badge label === */
+.badge-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(194, 24, 91, 0.08);
+  color: #c2185b;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(194, 24, 91, 0.15);
+}
+
+.badge-label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c2185b;
+  animation: pulse-soft 2s infinite;
+}
+
+/* === Pattern background === */
+.pattern-dots {
+  background-image: radial-gradient(circle, #c2185b 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.08;
+}
+
+.pattern-grid {
+  background-image: 
+    linear-gradient(rgba(194, 24, 91, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(194, 24, 91, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* === Responsive utilities === */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* === Image hover === */
+.img-zoom {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.img-zoom:hover {
+  transform: scale(1.08);
+}
+
+/* === FAQ accordion animation === */
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-content.open {
+  max-height: 500px;
+}
+
+/* === Trust badges === */
+.trust-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+}
+
+.trust-badge:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-4px);
+}
+
+/* === Loading skeleton === */
+.skeleton {
+  background: linear-gradient(90deg, #f3f4f6 0%, #e5e7eb 50%, #f3f4f6 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* === Responsive text === */
+@media (max-width: 768px) {
+  .article-content {
+    font-size: 1rem;
+  }
+  .article-content h2 {
+    font-size: 1.5rem;
+  }
+  .article-content h3 {
+    font-size: 1.125rem;
+  }
+}
+
+/* === Focus styles for accessibility === */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #c2185b;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
